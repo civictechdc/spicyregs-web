@@ -1,7 +1,7 @@
 ---
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-import { MAIL, CONTACT_EMAIL } from '../consts';
+import { MAIL, EVENT_URL, CONTACT_EMAIL } from '../consts';
 ---
 <section
   id="get-involved"
@@ -32,7 +32,7 @@ import { MAIL, CONTACT_EMAIL } from '../consts';
         <span style="color: var(--chili-500)"><Icon name="users" size="22" /></span>
         <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong)">I want to attend</p>
         <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); flex: 1">Join a team — build, design, research, test, document, or help shape an MVP.</p>
-        <div><Button variant="secondary" size="sm" href={MAIL.attend}>Attend the hackathon</Button></div>
+        <div><Button variant="secondary" size="sm" href={EVENT_URL} target="_blank">Attend the hackathon</Button></div>
       </div>
       <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs)">
         <span style="color: var(--chili-500)"><Icon name="globe" size="22" /></span>

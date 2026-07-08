@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { MAIL, EVENT_DATE, CONTACT_EMAIL } from '../consts';
+import { MAIL, EVENT_URL, EVENT_DATE, CONTACT_EMAIL } from '../consts';
 ---
 <section
   id="hackathon"
@@ -53,7 +53,7 @@ import { MAIL, EVENT_DATE, CONTACT_EMAIL } from '../consts';
         </div>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px">
-        <Button variant="primary" size="md" fullWidth href={MAIL.attend}>Attend the hackathon</Button>
+        <Button variant="primary" size="md" fullWidth href={EVENT_URL} target="_blank">Attend the hackathon</Button>
         <Button variant="secondary" size="md" fullWidth href={MAIL.sponsor}>Sponsor or partner with us</Button>
       </div>
     </div>

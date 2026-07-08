@@ -2,7 +2,7 @@
 import Button from './Button.astro';
 import Badge from './Badge.astro';
 import Icon from './Icon.astro';
-import { MAIL, EVENT_DATE, SHOW_STAMP } from '../consts';
+import { MAIL, EVENT_URL, EVENT_DATE, SHOW_STAMP } from '../consts';
 ---
 <section
   id="top"
@@ -21,7 +21,7 @@ import { MAIL, EVENT_DATE, SHOW_STAMP } from '../consts';
       <p style="margin: 0; font-size: 19px; line-height: 1.65; color: var(--text-body); max-width: 560px; text-wrap: pretty">SpicyRegs is an open-source project helping people search, analyze, and understand federal regulatory dockets and public comments. Civic Hack DC Part 2 brings users, policy experts, designers, and technologists together to move from prototype to production.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px">
         <Button variant="primary" size="lg" href={MAIL.partner}>Become a product-owner judge</Button>
-        <Button variant="secondary" size="lg" href={MAIL.attend}>Attend the hackathon</Button>
+        <Button variant="secondary" size="lg" href={EVENT_URL} target="_blank">Attend the hackathon</Button>
       </div>
       <p style="margin: 0; font-size: 14.5px; color: var(--text-muted)">Organizations: you can also <a href="mailto:hack2025@civictechdc.org?subject=Sponsor%20or%20partner%20—%20Civic%20Hack%20DC%20Part%202" style="font-weight: 600">sponsor or partner with us</a>.</p>
       <div style="display: flex; gap: 12px; align-items: flex-start; background: var(--surface-card); border: 1px solid var(--border-subtle); border-left: 3px solid var(--chili-500); border-radius: 10px; padding: 14px 18px; max-width: 540px">

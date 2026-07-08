@@ -6,6 +6,7 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   href?: string;
+  target?: string;
   fullWidth?: boolean;
   type?: 'button' | 'submit';
   class?: string;
@@ -14,10 +15,14 @@ const {
   variant = 'primary',
   size = 'md',
   href,
+  target,
   fullWidth = false,
   type = 'button',
   class: className,
 } = Astro.props;
+
+// Open external links safely.
+const rel = target === '_blank' ? 'noopener noreferrer' : undefined;
 
 const cls = [
   'btn',
@@ -29,7 +34,7 @@ const cls = [
 
 const Tag = href ? 'a' : 'button';
 ---
-<Tag class={cls} href={href} type={href ? undefined : type}>
+<Tag class={cls} href={href} target={href ? target : undefined} rel={href ? rel : undefined} type={href ? undefined : type}>
   <slot />
 </Tag>
 
