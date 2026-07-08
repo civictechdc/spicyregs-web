@@ -9,13 +9,20 @@ const {
   title = 'Making public comments count — SpicyRegs · Civic Hack DC Part 2',
   description = 'SpicyRegs is an open-source project helping people search, analyze, and understand federal regulatory dockets and public comments. Civic Hack DC Part 2 moves it from prototype to production on September 12, 2026.',
 } = Astro.props;
+
+// public/ assets referenced by absolute path must be prefixed with BASE_URL
+// to work under the GitHub Pages project-page base path. BASE_URL may or may
+// not carry a trailing slash, so normalize before joining.
+const withBase = (path) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+const faviconHref = withBase('favicon.svg');
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
