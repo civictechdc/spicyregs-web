@@ -1,0 +1,61 @@
+---
+import Button from './Button.astro';
+import { MAIL, EVENT_DATE, CONTACT_EMAIL } from '../consts';
+---
+<section
+  id="hackathon"
+  data-screen-label="Hackathon"
+  class="section-pad"
+  style="background: var(--surface-card); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 84px 28px; scroll-margin-top: 68px"
+>
+  <div
+    class="hack-grid"
+    style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start"
+  >
+    <div style="display: flex; flex-direction: column; gap: 22px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-accent)">The event</span>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-strong); text-wrap: balance">Civic Hack DC: Part 2 — from prototype to production</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-body); text-wrap: pretty">A hands-on civic hackathon focused on building open-source MVP tools for public comment data, regulatory analysis, and real-world civic use.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+        <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px 20px">
+          <p style="margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-muted)">PART 1</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-body)">Explored what could be built.</p>
+        </div>
+        <div style="background: var(--surface-accent-soft); border: 1px solid var(--chili-200); border-radius: 12px; padding: 18px 20px">
+          <p style="margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: var(--chili-600)">PART 2</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-body)">Builds what can actually be used.</p>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--text-body); text-wrap: pretty">Teams work from the original Civic Hack DC problem statements and the SpicyRegs foundation. The difference this time: real users, advisors, and product-owner judges are involved from the start. Real data. Real workflows. Real feedback.</p>
+    </div>
+    <div style="background: var(--surface-page); border: 1px solid var(--border-default); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px; box-shadow: var(--shadow-sm)">
+      <p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted)">Event details</p>
+      <div style="display: flex; flex-direction: column; gap: 0">
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-subtle)">
+          <span style="font-size: 14.5px; font-weight: 600; color: var(--text-body)">Date</span>
+          <span style="font-family: var(--font-mono); font-size: 13.5px; color: var(--text-strong); text-align: right">{EVENT_DATE}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-subtle)">
+          <span style="font-size: 14.5px; font-weight: 600; color: var(--text-body)">Time</span>
+          <span style="font-family: var(--font-mono); font-size: 13.5px; color: var(--text-strong); text-align: right">10:00 AM – 6:30 PM</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-subtle)">
+          <span style="font-size: 14.5px; font-weight: 600; color: var(--text-body)">Location</span>
+          <span style="font-family: var(--font-mono); font-size: 13.5px; color: var(--text-strong); text-align: right">Metro-accessible venue in DC, TBD</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-subtle)">
+          <span style="font-size: 14.5px; font-weight: 600; color: var(--text-body)">Provided</span>
+          <span style="font-family: var(--font-mono); font-size: 13.5px; color: var(--text-strong); text-align: right">Food, drinks &amp; starter kits</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0">
+          <span style="font-size: 14.5px; font-weight: 600; color: var(--text-body)">Contact</span>
+          <a href={`mailto:${CONTACT_EMAIL}`} style="font-family: var(--font-mono); font-size: 13.5px; text-align: right">{CONTACT_EMAIL}</a>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <Button variant="primary" size="md" fullWidth href={MAIL.attend}>Attend the hackathon</Button>
+        <Button variant="secondary" size="md" fullWidth href={MAIL.sponsor}>Sponsor or partner with us</Button>
+      </div>
+    </div>
+  </div>
+</section>

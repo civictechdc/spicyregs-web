@@ -1,0 +1,112 @@
+---
+// Design-system Button. Renders a real <a> when `href` is given (all CTAs on
+// this page are mailto: links), otherwise a <button>.
+// variants primary/secondary/ghost/danger · sizes sm/md/lg · fullWidth.
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  fullWidth?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  fullWidth = false,
+  type = 'button',
+  class: className,
+} = Astro.props;
+
+const cls = [
+  'btn',
+  `btn--${variant}`,
+  `btn--${size}`,
+  fullWidth ? 'btn--full' : '',
+  className,
+].filter(Boolean).join(' ');
+
+const Tag = href ? 'a' : 'button';
+---
+<Tag class={cls} href={href} type={href ? undefined : type}>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-sans);
+    font-weight: var(--fw-semibold);
+    line-height: 1;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background var(--dur-fast) var(--ease-standard),
+      border-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard),
+      box-shadow var(--dur-base) var(--ease-standard),
+      transform var(--dur-fast) var(--ease-standard);
+  }
+  .btn:active { transform: translateY(1px); }
+
+  /* Sizes — heights match the source hint-sizes (sm 36 · md 44 · lg 48) */
+  .btn--sm { height: 36px; padding: 0 14px; font-size: 14px; }
+  .btn--md { height: 44px; padding: 0 18px; font-size: 15px; }
+  .btn--lg { height: 48px; padding: 0 24px; font-size: 16px; }
+  .btn--full { width: 100%; }
+
+  /* Primary — chili action fill (AA with white text), lifts a warm glow on hover */
+  .btn--primary {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+  .btn--primary:hover {
+    background: var(--accent-hover);
+    color: var(--accent-contrast);
+    text-decoration: none;
+    box-shadow: var(--shadow-accent);
+  }
+  .btn--primary:active { background: var(--accent-active); }
+
+  /* Secondary — white surface, hairline border, fills a faint warm tint on hover */
+  .btn--secondary {
+    background: var(--surface-card);
+    color: var(--text-strong);
+    border-color: var(--border-default);
+  }
+  .btn--secondary:hover {
+    background: var(--ink-50);
+    color: var(--text-strong);
+    border-color: var(--border-strong);
+    text-decoration: none;
+  }
+
+  /* Ghost — transparent, warm tint on hover */
+  .btn--ghost {
+    background: transparent;
+    color: var(--text-strong);
+  }
+  .btn--ghost:hover {
+    background: var(--ink-100);
+    color: var(--text-strong);
+    text-decoration: none;
+  }
+
+  /* Danger */
+  .btn--danger {
+    background: var(--red-500);
+    color: var(--white);
+  }
+  .btn--danger:hover {
+    background: var(--red-700);
+    color: var(--white);
+    text-decoration: none;
+  }
+</style>

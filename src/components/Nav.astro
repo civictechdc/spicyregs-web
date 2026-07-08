@@ -1,0 +1,31 @@
+---
+import Button from './Button.astro';
+import { MAIL } from '../consts';
+---
+<header
+  data-screen-label="Nav"
+  style="position: sticky; top: 0; z-index: 50; background: rgba(250,248,245,0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle)"
+>
+  <div
+    class="nav-inner"
+    style="max-width: 1180px; margin: 0 auto; padding: 0 28px; height: 68px; display: flex; align-items: center; gap: 20px"
+  >
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0">
+      <span style="font-weight: 800; font-size: 22px; letter-spacing: -0.04em; color: var(--ink-900)">spicy<span style="color: var(--accent)">regs</span></span>
+    </a>
+    <span
+      class="nav-pill"
+      style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); border: 1px solid var(--border-default); border-radius: 999px; padding: 2px 9px; white-space: nowrap; line-height: 1.6"
+    >a Civic Tech DC project</span>
+    <nav class="nav-links" style="margin-left: auto; display: flex; align-items: center; gap: 24px">
+      <a href="#spicyregs" style="font-size: 14.5px; font-weight: 500; color: var(--text-body)">SpicyRegs</a>
+      <a href="#hackathon" style="font-size: 14.5px; font-weight: 500; color: var(--text-body)">Hackathon</a>
+      <a href="#product-owners" style="font-size: 14.5px; font-weight: 500; color: var(--text-body)">Judges</a>
+      <a href="#get-involved" style="font-size: 14.5px; font-weight: 500; color: var(--text-body)">Get involved</a>
+      <a href="#contact" style="font-size: 14.5px; font-weight: 500; color: var(--text-body)">Contact</a>
+    </nav>
+    <div style="margin-left: auto; display: flex; align-items: center">
+      <Button variant="primary" size="sm" href={MAIL.partner}>Become a judge</Button>
+    </div>
+  </div>
+</header>

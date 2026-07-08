@@ -1,0 +1,56 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { MAIL, CONTACT_EMAIL } from '../consts';
+---
+<section
+  id="get-involved"
+  data-screen-label="Get involved"
+  class="section-pad"
+  style="background: var(--surface-card); border-top: 1px solid var(--border-subtle); padding: 84px 28px; scroll-margin-top: 68px"
+>
+  <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+    <div style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-accent)">Get involved</span>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-strong)">Pick your path</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-body)">Help us build tools people would actually use. There is a role for you.</p>
+    </div>
+    <div class="involve-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+      <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs)">
+        <span style="color: var(--chili-500)"><Icon name="file-text" size="22" /></span>
+        <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong)">I work with dockets or comments</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); flex: 1">Share your workflow, questions, and pain points. Help teams build something useful.</p>
+        <div><Button variant="secondary" size="sm" href={MAIL.useCase}>Share a use case</Button></div>
+      </div>
+      <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs)">
+        <span style="color: var(--chili-500)"><Icon name="scale" size="22" /></span>
+        <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong)">I can judge or advise</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); flex: 1">Review demos and ask hard questions — or go deeper and guide a team as a <a href="#product-owners" style="font-weight: 600">product-owner judge</a>.</p>
+        <div><Button variant="secondary" size="sm" href={MAIL.judge}>Serve as a judge or advisor</Button></div>
+      </div>
+      <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs)">
+        <span style="color: var(--chili-500)"><Icon name="users" size="22" /></span>
+        <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong)">I want to attend</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); flex: 1">Join a team — build, design, research, test, document, or help shape an MVP.</p>
+        <div><Button variant="secondary" size="sm" href={MAIL.attend}>Attend the hackathon</Button></div>
+      </div>
+      <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs)">
+        <span style="color: var(--chili-500)"><Icon name="globe" size="22" /></span>
+        <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong)">I can sponsor or partner</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); flex: 1">Support the event with funding, venue, food, outreach, cloud credits, data resources, or implementation support.</p>
+        <div><Button variant="secondary" size="sm" href={MAIL.sponsor}>Sponsor or partner with us</Button></div>
+      </div>
+      <div style="background: var(--surface-page); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs)">
+        <span style="color: var(--chili-500)"><Icon name="zap" size="22" /></span>
+        <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-strong)">I am a builder</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-body); flex: 1">Developers, designers, data scientists, AI/ML practitioners, and product managers are welcome.</p>
+        <div><Button variant="secondary" size="sm" href={MAIL.build}>Join a build team</Button></div>
+      </div>
+      <div style="background: var(--surface-inverse); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; justify-content: center">
+        <p style="margin: 0; font-size: 17px; font-weight: 700; color: var(--text-inverse)">Not sure where you fit?</p>
+        <p style="margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-300)">Write to us — we will find you a role.</p>
+        <a href={`mailto:${CONTACT_EMAIL}`} style="font-family: var(--font-mono); font-size: 13.5px; color: var(--chili-300)">{CONTACT_EMAIL}</a>
+      </div>
+    </div>
+  </div>
+</section>

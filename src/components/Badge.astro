@@ -1,0 +1,48 @@
+---
+// Status/label pill. Mirrors the design system Badge:
+// variants neutral/accent/success/warning/danger/info · soft/solid.
+// Only the variants used on this page are styled; extend as needed.
+interface Props {
+  variant?: 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+  appearance?: 'soft' | 'solid';
+  class?: string;
+}
+const { variant = 'neutral', appearance = 'soft', class: className } = Astro.props;
+const cls = ['badge', `badge--${variant}`, `badge--${appearance}`, className].filter(Boolean).join(' ');
+---
+<span class={cls}><slot /></span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-sans);
+    font-weight: var(--fw-semibold);
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: var(--ls-wide);
+    border-radius: var(--radius-pill);
+    padding: 3px 10px;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  /* accent · soft */
+  .badge--accent.badge--soft {
+    background: var(--surface-accent-soft);
+    color: var(--chili-700);
+    border-color: var(--chili-200);
+  }
+  /* accent · solid */
+  .badge--accent.badge--solid {
+    background: var(--accent);
+    color: var(--accent-contrast);
+  }
+
+  /* neutral · soft */
+  .badge--neutral.badge--soft {
+    background: var(--surface-sunken);
+    color: var(--text-body);
+    border-color: var(--border-subtle);
+  }
+</style>

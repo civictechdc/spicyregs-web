@@ -1,0 +1,40 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { MAIL } from '../consts';
+
+const useCases = [
+  { icon: 'layers', text: '“I need to understand the major themes in thousands of comments.”' },
+  { icon: 'users', text: '“I want to know who is commenting — individuals, nonprofits, companies, trade groups, or campaigns.”' },
+  { icon: 'scale', text: '“I want to compare arguments across a docket.”' },
+  { icon: 'filter', text: '“I need to find repeated or coordinated comments.”' },
+  { icon: 'message-square', text: '“I want to explain a rulemaking issue to a broader audience.”' },
+  { icon: 'shield', text: '“I want to test whether an AI summary is actually trustworthy.”' },
+];
+---
+<section
+  id="spicyregs"
+  data-screen-label="SpicyRegs"
+  class="section-pad"
+  style="padding: 84px 28px; scroll-margin-top: 68px"
+>
+  <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 14px">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-accent)">The project</span>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-strong)">What is SpicyRegs?</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-body); text-wrap: pretty">Open-source tools for working with regulatory dockets and public comment data from federal rulemaking — for anyone who needs to understand what the public is saying, who is participating, what themes are emerging, and how comments connect to policy decisions.</p>
+    </div>
+    <div class="usecase-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
+      {useCases.map((uc) => (
+        <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px">
+          <span style="color: var(--chili-500)"><Icon name={uc.icon} size="22" /></span>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--text-strong); font-weight: 500">{uc.text}</p>
+        </div>
+      ))}
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+      <p style="margin: 0; font-size: 15.5px; color: var(--text-muted)">Sound like your work?</p>
+      <Button variant="secondary" size="md" href={MAIL.useCase}>Share a use case</Button>
+    </div>
+  </div>
+</section>

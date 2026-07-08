@@ -1,0 +1,54 @@
+---
+import '../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Making public comments count — SpicyRegs · Civic Hack DC Part 2',
+  description = 'SpicyRegs is an open-source project helping people search, analyze, and understand federal regulatory dockets and public comments. Civic Hack DC Part 2 moves it from prototype to production on September 12, 2026.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  body { margin: 0; background: var(--surface-page); font-family: var(--font-sans); }
+  a { color: var(--slate-700); text-decoration: none; }
+  a:hover { color: var(--chili-600); text-decoration: underline; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  /* Responsive breakpoints carried over from the source design */
+  @media (max-width: 960px) {
+    .hero-grid, .hack-grid, .po-grid, .footer-grid { grid-template-columns: 1fr !important; }
+    .usecase-grid { grid-template-columns: 1fr 1fr !important; }
+    .involve-grid { grid-template-columns: 1fr 1fr !important; }
+    .nav-links { display: none !important; }
+  }
+  @media (max-width: 640px) {
+    .usecase-grid, .involve-grid, .relation-grid { grid-template-columns: 1fr !important; }
+    .nav-pill { display: none !important; }
+    .nav-inner { gap: 12px !important; padding: 0 16px !important; }
+    .section-pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .hero-h1 { font-size: 44px !important; }
+    .relation-arrow { display: none !important; }
+  }
+</style>

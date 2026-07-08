@@ -1,0 +1,44 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { MAIL } from '../consts';
+
+const questions = [
+  'Who is this tool for?',
+  'What work does it need to support?',
+  'What is painful about the current process?',
+  'What would make a prototype useful enough to use again?',
+  'What would make an AI-generated answer trustworthy?',
+  'What should continue after the hackathon?',
+];
+---
+<section
+  id="product-owners"
+  data-screen-label="Product owners"
+  class="section-pad"
+  style="padding: 84px 28px; scroll-margin-top: 68px"
+>
+  <div
+    class="po-grid"
+    style="max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start"
+  >
+    <div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-accent)">The most important role</span>
+      <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-strong)">Judges keep us building the right thing</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-body); text-wrap: pretty">Our judges do more than score demos at the end. A judge can work alongside a team during the day, helping them understand the real problem — we call that a product-owner judge. <strong style="color: var(--text-strong)">You do not need to be technical</strong> — you need to know the work.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.65; color: var(--text-muted); text-wrap: pretty">Ideal for advocacy organizations, researchers, policy teams, journalists, public servants, legal experts, academics, nonprofits, and community groups.</p>
+      <Button variant="primary" size="lg" href={MAIL.partner}>Help shape a tool</Button>
+    </div>
+    <div style="background: var(--surface-card); border: 1px solid var(--border-subtle); border-top: 3px solid var(--chili-500); border-radius: 16px; padding: 28px 30px; box-shadow: var(--shadow-sm)">
+      <p style="margin: 0 0 18px; font-size: 15px; font-weight: 700; color: var(--text-strong)">You help a team answer:</p>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        {questions.map((q) => (
+          <div style="display: flex; gap: 12px; align-items: flex-start">
+            <span style="color: var(--green-500); margin-top: 2px"><Icon name="check" size="18" /></span>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--text-body)">{q}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

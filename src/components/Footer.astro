@@ -1,0 +1,29 @@
+---
+import { CONTACT_EMAIL } from '../consts';
+---
+<footer
+  id="contact"
+  data-screen-label="Footer"
+  class="section-pad"
+  style="background: var(--surface-inverse); padding: 56px 28px 40px; scroll-margin-top: 68px"
+>
+  <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+    <div
+      class="footer-grid"
+      style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center"
+    >
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-weight: 800; font-size: 22px; letter-spacing: -0.04em; color: var(--ink-50)">spicy<span style="color: var(--chili-400)">regs</span></span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-300); max-width: 480px">An open-source Civic Tech DC project making federal regulatory dockets and public comments easier to search, understand, analyze, and act on.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; justify-self: end; align-items: flex-start">
+        <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-400)">Contact</span>
+        <a href={`mailto:${CONTACT_EMAIL}`} style="font-family: var(--font-mono); font-size: 15px; color: var(--ink-50)">{CONTACT_EMAIL}</a>
+      </div>
+    </div>
+    <div style="border-top: 1px solid var(--ink-800); padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <span style="font-size: 13px; color: var(--ink-400)">Civic Hack DC: Part 2 — Making public comments count · September 12, 2026</span>
+      <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-400)">a Civic Tech DC project</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#1a1613"/>
+  <text x="16" y="22" text-anchor="middle" font-family="'Libre Franklin', system-ui, sans-serif" font-weight="800" font-size="20" letter-spacing="-0.04em">
+    <tspan fill="#faf8f5">s</tspan><tspan fill="#d94f2b">r</tspan>
+  </text>
+</svg>

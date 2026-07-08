@@ -1,0 +1,290 @@
+/* ============================================================
+   spicyregs — design tokens
+   Ported verbatim from the SpicyRegs design system:
+   fonts · colors · typography · spacing · effects · base.
+   ============================================================ */
+
+/* ---------- Webfonts ----------
+ * Libre Franklin: humanist grotesque, civic/accessible feel (UI + headings + body)
+ * IBM Plex Mono: regulatory codes, docket IDs, data
+ * Loaded from Google Fonts with display=swap; --font-sans/--font-mono carry
+ * full system fallback stacks, so blocked-CDN environments (common on gov
+ * networks) degrade gracefully. Before production: self-host as woff2 @font-face.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+/* ============================================================
+   COLORS
+   Clean modern light base with a warm chili accent (subtle spice nod).
+   Warm-tinted neutrals keep the civic feel approachable, not clinical.
+   ============================================================ */
+:root {
+  /* --- Brand: Chili (warm red-orange accent) --- */
+  --chili-50:  #fdf3ef;
+  --chili-100: #fbe3d9;
+  --chili-200: #f6c3b0;
+  --chili-300: #ef9a7d;
+  --chili-400: #e56f4b;
+  --chili-500: #d94f2b;  /* brand hue — decorative accents, icons, wordmark (4.1:1 on white — NOT for body-size text/action fills) */
+  --chili-600: #c03d1d;  /* primary action fill — 5.4:1 with white text (AA) */
+  --chili-700: #9e3018;
+  --chili-800: #7c2716;
+  --chili-900: #5f2114;
+
+  /* --- Ink / warm neutrals --- */
+  --ink-900: #1a1613;  /* near-black, warm */
+  --ink-800: #2a2521;
+  --ink-700: #3d3630;
+  --ink-600: #574e46;
+  --ink-500: #756a60;
+  --ink-400: #9b8f83;
+  --ink-300: #c2b8ad;
+  --ink-200: #e0d9d0;
+  --ink-150: #ebe5dd;
+  --ink-100: #f2ede6;
+  --ink-50:  #faf8f5;  /* warm off-white */
+  --white:   #ffffff;
+
+  /* --- Supporting accents --- */
+  --slate-100: #e6edf1;   /* slate tint for chips/soft fills */
+  --slate-500: #3f5a6b;   /* cool civic slate for links/secondary */
+  --slate-600: #334957;
+  --slate-700: #2a3d49;
+
+  /* --- Semantic hues --- */
+  --green-100: #dff0e4;
+  --green-500: #2e8b57;
+  --green-700: #1f5f3c;
+  --amber-100: #fbeecb;
+  --amber-500: #d99a17;
+  --amber-700: #9a6c0d;
+  --red-100:   #f9dede;
+  --red-500:   #cc3b34;
+  --red-700:   #8f251f;
+  --blue-100:  #dde8f2;
+  --blue-500:  #3a6ea5;
+  --blue-700:  #294f78;
+
+  /* ---------- SEMANTIC ALIASES ---------- */
+  --surface-page:    var(--ink-50);
+  --surface-card:    var(--white);
+  --surface-sunken:  var(--ink-100);
+  --surface-inverse: var(--ink-900);
+  --surface-accent-soft: var(--chili-50);
+
+  --text-strong:  var(--ink-900);
+  --text-body:    var(--ink-700);
+  --text-muted:   var(--ink-500);
+  --text-faint:   var(--ink-400);  /* 3.1:1 on white — decorative/disabled ONLY, never running text */
+  --text-inverse: var(--ink-50);
+  --text-accent:  var(--chili-600);
+  --text-link:    var(--slate-700);
+
+  --border-subtle:  var(--ink-150);
+  --border-default: var(--ink-200);
+  --border-strong:  var(--ink-300);
+  --border-accent:  var(--chili-500);
+
+  --accent:         var(--chili-600); /* action fill — AA with white text */
+  --accent-hover:   var(--chili-700);
+  --accent-active:  var(--chili-800);
+  --accent-contrast: var(--white);
+  --accent-brand:   var(--chili-500); /* decorative brand hue (wordmark, glows, borders) */
+
+  --focus-ring: var(--chili-500);
+
+  --success-fg: var(--green-700);
+  --success-bg: var(--green-100);
+  --warning-fg: var(--amber-700);
+  --warning-bg: var(--amber-100);
+  --danger-fg:  var(--red-700);
+  --danger-bg:  var(--red-100);
+  --info-fg:    var(--blue-700);
+  --info-bg:    var(--blue-100);
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   Libre Franklin for everything UI/editorial; IBM Plex Mono for
+   regulatory codes, docket IDs, dates, and data values.
+   ============================================================ */
+:root {
+  --font-sans: 'Libre Franklin', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Weights */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Type scale (fluid-friendly, rem-based) */
+  --fs-display-xl: 4.25rem;   /* 68 — hero */
+  --fs-display-lg: 3.25rem;   /* 52 */
+  --fs-display-md: 2.5rem;    /* 40 */
+  --fs-h1: 2rem;              /* 32 */
+  --fs-h2: 1.5rem;           /* 24 */
+  --fs-h3: 1.25rem;          /* 20 */
+  --fs-h4: 1.0625rem;        /* 17 */
+  --fs-body-lg: 1.125rem;    /* 18 */
+  --fs-body: 1rem;           /* 16 */
+  --fs-body-sm: 0.875rem;    /* 14 */
+  --fs-caption: 0.8125rem;   /* 13 */
+  --fs-micro: 0.6875rem;     /* 11 — labels/eyebrows */
+
+  /* Line heights */
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+
+  /* Letter spacing */
+  --ls-tighter: -0.03em;
+  --ls-tight: -0.015em;
+  --ls-normal: 0;
+  --ls-wide: 0.02em;
+  --ls-eyebrow: 0.14em;
+
+  /* Semantic roles */
+  --text-display: var(--fw-extrabold) var(--fs-display-lg)/var(--lh-tight) var(--font-sans);
+  --text-heading: var(--fw-bold) var(--fs-h2)/var(--lh-snug) var(--font-sans);
+  --text-body-role: var(--fw-regular) var(--fs-body)/var(--lh-relaxed) var(--font-sans);
+}
+
+/* ============================================================
+   SPACING & LAYOUT
+   4px base grid. Warm, generous rhythm for accessibility.
+   ============================================================ */
+:root {
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4 */
+  --space-2: 0.5rem;    /* 8 */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 3rem;      /* 48 */
+  --space-8: 4rem;      /* 64 */
+  --space-9: 6rem;      /* 96 */
+  --space-10: 8rem;     /* 128 */
+
+  /* Radii — soft but not pill-happy; civic/serious */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Container widths */
+  --container-sm: 640px;
+  --container-md: 820px;
+  --container-lg: 1080px;
+  --container-xl: 1280px;
+
+  /* Border widths */
+  --bw-hair: 1px;
+  --bw-thick: 2px;
+}
+
+/* ============================================================
+   EFFECTS — shadows, motion, focus
+   Soft warm-tinted shadows; quick, no-bounce motion.
+   ============================================================ */
+:root {
+  /* Shadows — warm-tinted, layered, subtle */
+  --shadow-xs: 0 1px 2px rgba(26, 22, 19, 0.06);
+  --shadow-sm: 0 1px 3px rgba(26, 22, 19, 0.08), 0 1px 2px rgba(26, 22, 19, 0.04);
+  --shadow-md: 0 4px 12px rgba(26, 22, 19, 0.08), 0 2px 4px rgba(26, 22, 19, 0.05);
+  --shadow-lg: 0 12px 28px rgba(26, 22, 19, 0.10), 0 4px 10px rgba(26, 22, 19, 0.06);
+  --shadow-xl: 0 24px 56px rgba(26, 22, 19, 0.14), 0 8px 18px rgba(26, 22, 19, 0.08);
+
+  /* Accent glow (for focus / active hero elements) */
+  --shadow-accent: 0 6px 20px rgba(217, 79, 43, 0.24);
+
+  /* Focus ring (inputs); keyboard focus uses the global :focus-visible outline in base */
+  --ring: 0 0 0 3px rgba(217, 79, 43, 0.45);
+
+  /* Motion — snappy, functional, no bounce */
+  --ease-standard: cubic-bezier(0.2, 0, 0.15, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 280ms;
+}
+
+/* ============================================================
+   BASE — element defaults & link styling
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-strong);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  margin: 0 0 var(--space-4);
+}
+
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Keyboard focus — visible 3:1+ indicator on every interactive element */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Respect vestibular/motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+::selection {
+  background: var(--chili-200);
+  color: var(--ink-900);
+}
+
+/* Eyebrow / overline utility used across brand */
+.eyebrow {
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-accent);
+}

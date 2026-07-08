@@ -1,0 +1,21 @@
+// Site-wide content constants — mirrors the props from the source design
+// (eventDate, contactEmail, showStamp) plus the mail subjects each CTA opened.
+
+export const CONTACT_EMAIL = 'hack2025@civictechdc.org';
+export const EVENT_DATE = 'Saturday, Sep 12, 2026';
+export const SHOW_STAMP = true;
+
+/** Build a mailto: href with an encoded subject line. */
+export function mailto(subject: string, email: string = CONTACT_EMAIL): string {
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+}
+
+/** The six CTA destinations, matching the original DCLogic mail() handlers. */
+export const MAIL = {
+  partner: mailto('Product-owner judge — Civic Hack DC Part 2'),
+  attend: mailto('Attend the hackathon — Civic Hack DC Part 2'),
+  useCase: mailto('Use case — SpicyRegs'),
+  judge: mailto('Judge or advisor — Civic Hack DC Part 2'),
+  sponsor: mailto('Sponsor or partner — Civic Hack DC Part 2'),
+  build: mailto('Join a build team — Civic Hack DC Part 2'),
+} as const;
