@@ -1,7 +1,7 @@
 ---
 import Button from './Button.astro';
 import Icon from './Icon.astro';
-import { MAIL } from '../consts';
+import { MAIL, GITHUB_URL, PORTAL_URL } from '../consts';
 
 const useCases = [
   { icon: 'layers', text: '“I need to understand the major themes in thousands of comments.”' },
@@ -23,6 +23,10 @@ const useCases = [
       <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-accent)">The project</span>
       <h2 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-strong)">What is SpicyRegs?</h2>
       <p style="margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-body); text-wrap: pretty">Open-source tools for working with regulatory dockets and public comment data from federal rulemaking — for anyone who needs to understand what the public is saying, who is participating, what themes are emerging, and how comments connect to policy decisions.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+        <Button variant="secondary" size="md" href={PORTAL_URL} target="_blank"><Icon name="globe" size="18" /> Try the live portal</Button>
+        <Button variant="secondary" size="md" href={GITHUB_URL} target="_blank"><Icon name="github" size="18" /> View on GitHub</Button>
+      </div>
     </div>
     <div class="usecase-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px">
       {useCases.map((uc) => (

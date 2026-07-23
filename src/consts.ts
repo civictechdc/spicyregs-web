@@ -8,6 +8,12 @@ export const SHOW_STAMP = true;
 /** Luma registration page for the hackathon — where "Attend" CTAs go. */
 export const EVENT_URL = 'https://luma.com/vu8ktr9y';
 
+/** SpicyRegs source code. */
+export const GITHUB_URL = 'https://github.com/civictechdc/spicy-regs';
+
+/** The live SpicyRegs portal. */
+export const PORTAL_URL = 'https://app.spicy-regs.dev';
+
 /** Build a mailto: href with an encoded subject line. */
 export function mailto(subject: string, email: string = CONTACT_EMAIL): string {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
