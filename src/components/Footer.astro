@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, GITHUB_URL, PORTAL_URL } from '../consts';
+import { CONTACT_EMAIL, EVENT_DATE, GITHUB_URL, PORTAL_URL } from '../consts';
 import Icon from './Icon.astro';
 ---
 <footer
@@ -27,7 +27,7 @@ import Icon from './Icon.astro';
       </div>
     </div>
     <div style="border-top: 1px solid var(--ink-800); padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
-      <span style="font-size: 13px; color: var(--ink-400)">Civic Hack DC: Part 2 — Making public comments count · September 12, 2026</span>
+      <span style="font-size: 13px; color: var(--ink-400)">Civic Hack DC: Part 2 — Making public comments count · Date {EVENT_DATE}</span>
       <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-400)">a Civic Tech DC project</span>
     </div>
   </div>

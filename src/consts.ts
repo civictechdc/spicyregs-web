@@ -2,7 +2,7 @@
 // (eventDate, contactEmail, showStamp) plus the mail subjects each CTA opened.
 
 export const CONTACT_EMAIL = 'hack2025@civictechdc.org';
-export const EVENT_DATE = 'Saturday, Sep 12, 2026';
+export const EVENT_DATE = 'TBD';
 export const SHOW_STAMP = true;
 
 /** Luma registration page for the hackathon — where "Attend" CTAs go. */

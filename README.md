@@ -2,7 +2,7 @@
 
 Landing page for **SpicyRegs** — an open-source Civic Tech DC project for searching,
 analyzing, and understanding federal regulatory dockets and public comments — and its
-build event, **Civic Hack DC: Part 2 — Making public comments count** (September 12, 2026).
+build event, **Civic Hack DC: Part 2 — Making public comments count** (date TBD).
 
 Built with [Astro](https://astro.build). It's a static marketing site that ships **zero
 JavaScript**: every call-to-action is a `mailto:` link and section scrolling is pure CSS.
